@@ -92,7 +92,7 @@ public class MirrorBlockEntityRenderer implements BlockEntityRenderer<MirrorBloc
 
 	private void drawReflectionQuad(MatrixStack matrices, Direction facing) {
 		RenderSystem.setShaderTexture(0, MirrorReflection.framebuffer().getColorAttachment());
-		RenderSystem.setShader(net.minecraft.client.gl.ShaderProgramKeys.POSITION_TEX);
+		RenderSystem.setShader(net.minecraft.client.render.GameRenderer::getPositionTexProgram);
 		RenderSystem.enableBlend();
 		RenderSystem.defaultBlendFunc();
 		RenderSystem.disableCull();
@@ -109,9 +109,9 @@ public class MirrorBlockEntityRenderer implements BlockEntityRenderer<MirrorBloc
 			default -> { u = new Vec3d(facing == Direction.NORTH ? -1 : 1, 0, 0); v = new Vec3d(0, 1, 0); }
 		}
 
-		var buf = com.mojang.blaze3d.vertex.Tessellator.getInstance().begin(
-				com.mojang.blaze3d.vertex.VertexFormat.DrawMode.QUADS,
-				com.mojang.blaze3d.vertex.VertexFormats.POSITION_TEXTURE);
+		var buf = net.minecraft.client.render.Tessellator.getInstance().begin(
+				net.minecraft.client.render.VertexFormat.DrawMode.QUADS,
+				net.minecraft.client.render.VertexFormats.POSITION_TEXTURE);
 
 		// Screen-space UVs from the un-clipped projection, so the image lines up with real-world sightlines.
 		for (int[] corner : new int[][]{{-1, -1}, {1, -1}, {1, 1}, {-1, 1}}) {
@@ -124,7 +124,6 @@ public class MirrorBlockEntityRenderer implements BlockEntityRenderer<MirrorBloc
 			buf.vertex(model, cu, cv, 0f).texture(sx, sy);
 		}
 		var built = buf.end();
-		com.mojang.blaze3d.systems.RenderSystem.getDevice();
 		net.minecraft.client.render.BufferRenderer.drawWithGlobalProgram(built);
 
 		RenderSystem.enableCull();
