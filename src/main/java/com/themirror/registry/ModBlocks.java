@@ -32,7 +32,7 @@ public final class ModBlocks {
 	public static void register() {
 		Registry.register(Registries.BLOCK, MIRROR_KEY, MIRROR);
 		RegistryKey<Item> itemKey = RegistryKey.of(RegistryKeys.ITEM, Identifier.of(TheMirrorMod.MOD_ID, "mirror"));
-		Item mirrorItem = new BlockItem(MIRROR, new Item.Settings().registryKey(itemKey));
+		Item mirrorItem = new BlockItem(MIRROR, new Item.Settings());
 		Registry.register(Registries.ITEM, itemKey, mirrorItem);
 	}
 }
