@@ -1,5 +1,7 @@
 package com.themirror.block;
 
+import net.minecraft.block.BlockView;
+
 import com.themirror.block.entity.MirrorBlockEntity;
 import com.themirror.registry.ModBlockEntities;
 import net.minecraft.block.Block;
