@@ -18,11 +18,11 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Install Gradle 9.2
+      - name: Install Gradle 9.2.1
         run: |
-          curl -L https://services.gradle.org/distributions/gradle-9.2-bin.zip -o /tmp/gradle.zip
+          curl -L https://services.gradle.org/distributions/gradle-9.2.1-bin.zip -o /tmp/gradle.zip
           unzip -q /tmp/gradle.zip -d /tmp
-          echo "/tmp/gradle-9.2/bin" >> "$GITHUB_PATH"
+          echo "/tmp/gradle-9.2.1/bin" >> "$GITHUB_PATH"
 
       - name: Check Gradle
         run: gradle --version
