@@ -7,6 +7,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -16,12 +17,21 @@ jobs:
           java-version: 21
 
       - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: 8.10
 
-      - run: gradle build --stacktrace
+      - name: Install Gradle 8.12.1
+        run: |
+          curl -L https://services.gradle.org/distributions/gradle-8.12.1-bin.zip -o /tmp/gradle.zip
+          unzip -q /tmp/gradle.zip -d /tmp
+          echo "/tmp/gradle-8.12.1/bin" >> "$GITHUB_PATH"
+
+      - name: Check Gradle
+        run: gradle --version
+
+      - name: Build Mod
+        run: gradle build --stacktrace
 
       - uses: actions/upload-artifact@v4
+        if: success()
         with:
           name: grasslite
           path: build/libs/*.jar
