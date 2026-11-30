@@ -1,0 +1,45 @@
+name: ATAN GPT Coding Agent
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  codex:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout grasslite-test
+        uses: actions/checkout@v5
+        with:
+          ref: grasslite-test
+          persist-credentials: false
+
+      - name: Run Codex Agent
+        id: codex
+        uses: openai/codex-action@v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          permission-profile: ":workspace"
+          prompt: |
+            You are the ATAN repository coding assistant.
+            Analyze this Minecraft Fabric mod project.
+            Help diagnose Gradle and Fabric Loom build failures.
+            Fix relevant code or configuration when appropriate.
+            Do not modify unrelated files.
+            Do not commit or push changes.
+            Explain every change you make.
+
+      - name: Save proposed changes
+        if: always()
+        run: |
+          git add -N .
+          git diff --binary HEAD > codex-changes.patch
+
+      - name: Upload proposed changes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: codex-proposed-changes
+          path: codex-changes.patch
