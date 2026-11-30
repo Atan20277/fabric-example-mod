@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "grasslite",
+  "version": "${version}",
+  "name": "GrassLite Test Mod",
+  "description": "Minimal reproduction mod: compute-shader dispatch + memory barrier + a harmless draw call, mimicking Grassier Grass's GPU pipeline usage without any actual grass, to isolate which part affects the MobileGlues/PowerVR rendering bug.",
+  "authors": ["you"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.example.grasslite.GrassLiteClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
